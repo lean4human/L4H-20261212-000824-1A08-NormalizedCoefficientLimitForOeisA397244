@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is the constant term and degree one is the linear term. Both degrees are fixed explicitly before the recurrence applies.",
+      "clause": "integer-series-and-initial-coefficients",
+      "conclusion": "The same series witness supplies both initial coefficients, all later diagonal coefficients, and every numerator of the normalized sequence.",
+      "definitions": "The source generating series pairs every natural index with the corresponding coefficient. Lean uses the coefficient operator of the integer formal power series.",
+      "dependencies": "Mathlib supplies PowerSeries and its coefficient map. The pinned generating equation and uniqueness declarations justify identifying the admissible series with the OEIS series.",
+      "hypotheses": "The initial terms in Example and the two entries used to initialize the PARI recurrence give constant and linear coefficients both equal to one.",
+      "nonvacuity": "The fixed generating equation supplies a concrete integer series with these initial coefficients, and the fixed uniqueness result identifies it under the full equation.",
+      "quantifiers": "The target chooses one integer formal power series whose coefficients are used throughout the diagonal equation and the limit.",
+      "scope_and_credit": "This definition belongs to the OEIS entry credited to Paul D. Hanna. Its initial values are documented in the Example and PARI program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict guard admits degree two and all larger degrees. It leaves the coefficients in degrees zero and one to the explicit initial values.",
+      "clause": "diagonal-coefficient-equation",
+      "conclusion": "On the left the multiplier and exponent are twice the index. On the right the multiplier is one less and the exponent is one greater. The coefficient degree is the index on both sides.",
+      "definitions": "At each index Lean takes the coefficient of that degree in the indicated natural power of the series. Each multiplier is computed in the integers.",
+      "dependencies": "The statement uses Mathlib integer arithmetic, multiplication of formal power series and natural exponents. The fixed generating equation exhibits a witness for the defining constraint.",
+      "hypotheses": "The recurrence uses the integer series already subject to its constant and linear initial values, with the sole index guard strictly greater than one.",
+      "nonvacuity": "The fixed upstream generating equation verifies this identity on the constructed series for all guarded indices, and the fixed uniqueness declaration identifies its solutions with that series.",
+      "quantifiers": "The identity must hold for every natural index strictly larger than one, with the same series on both sides for all such indices.",
+      "scope_and_credit": "The NAME and first Formula item of A397244 give this equation. Its exact left and right sides are part of the definition used by both independent comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive for every natural index, including zero and one. The conjecture concerns the entire tail as the index tends to infinity.",
+      "clause": "finite-nonzero-real-limit",
+      "conclusion": "Tendsto to the neighborhood filter of the real limit states convergence to a finite value, and the separate inequality requires that value to be nonzero.",
+      "definitions": "The numerator casts the integer coefficient to the reals. The denominator multiplies four to the index by the square of the real cast of its natural factorial.",
+      "dependencies": "Mathlib supplies the natural factorial, the coercions to real numbers, and the real neighborhood filter. The numerical estimate provides context for the conjecture.",
+      "hypotheses": "Each coefficient comes from the same integer formal power series satisfying both initial values and the complete diagonal equation. The proposed limit is required to be nonzero.",
+      "nonvacuity": "The fixed existence and uniqueness declarations pin down the numerator sequence. The target demands convergence with a nonzero value for that sequence.",
+      "quantifiers": "There exists a real limit value. Convergence uses the atTop filter on all natural indices for the series selected by the preceding constraints.",
+      "scope_and_credit": "The complete claim comes from the unsigned first sentence of the second Comments paragraph. The signed estimate in the third paragraph is credited to Vaclav Kotesovec.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "073de9394a8f5ad0c1949b9a54c6afe99dd363e7db3401a7bb8df37a7e0aae02",
+  "repository": "lean4human/L4H-20261212-000824-1A08-NormalizedCoefficientLimitForOeisA397244",
+  "reviewer_operation": "site-review-cy0VWKgjmB2vA7iIdEVFtQ2gZz0bOxeXH02laddqyns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and first Formula item give the universal diagonal equation, and Example and the PARI program specify the constant and linear terms. The first sentence of the second Comments paragraph supplies the full normalization and the finite nonzero limit claim. The frozen manuscript preserves all these clauses, and the Lean target requires their conjunction for one series and its real limit. The separately stated parity conjecture and the signed numerical estimate have their own locations in the source.",
+  "source_digest": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc",
+  "target_id": "proposition"
+}
