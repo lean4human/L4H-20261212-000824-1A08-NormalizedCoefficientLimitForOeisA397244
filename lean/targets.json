@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000824-1A08-NormalizedCoefficientLimitForOeisA397244",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $L\\ne 0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{4^n(n!)^2}=L?\n$$",
+          "title": "The normalized coefficient limit for OEIS A397244",
+          "value": "Determine whether the stated exponential and factorial normalization gives the coefficients a finite nonzero limit."
+        },
+        "zh": {
+          "statement": "是否存在非零实数 $L$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{4^n(n!)^2}=L?\n$$",
+          "title": "OEIS A397244 的归一化系数极限",
+          "value": "判定按题定指数因子和阶乘因子归一化后，系数是否收敛到有限非零极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna (OEIS entry author)"
+        ],
+        "locator": "First sentence of the second paragraph under Comments in OEIS entry A397244.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited as the entry author. The limit observation is unsigned. Vaclav Kotesovec supplied the numerical estimate in the following paragraph, dated October 29, 2026.",
+        "revision": "a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
+        "sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc"
+      },
+      "state": "preparing",
+      "target_digest": "c8de1cacf3665e182b55403e556f3d7ee7111dcd386ae8e009b437666e8a6ea0"
+    }
+  }
 }
