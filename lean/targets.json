@@ -24,6 +24,30 @@
           "value": "判定按题定指数因子和阶乘因子归一化后，系数是否收敛到有限非零极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The coefficients at zero and one are imposed directly. The diagonal relation begins at index two. The normalization is defined at every natural index because its denominator is positive.",
+        "correspondence": {
+          "conclusion": "There is a nonzero real number to which the full sequence of normalized coefficients converges as its natural index tends to infinity.",
+          "correspondence": "The frozen proposition requires a series satisfying the defining constraints and a real limit for its normalized coefficient sequence. Existence and uniqueness of the defining series identify any witness with the source sequence.",
+          "definitions": "The first Formula item gives the diagonal relation for the ordinary generating series. Example and the PARI initialization give constant and linear coefficients both equal to one.",
+          "hypotheses": "The series has integer coefficients and satisfies the coefficient equation at every natural index strictly greater than one.",
+          "reviewer": "site-review-cy0VWKgjmB2vA7iIdEVFtQ2gZz0bOxeXH02laddqyns",
+          "scope": "This review covers the limit observation in the first sentence of the second Comments paragraph. The first paragraph independently conjectures a parity characterization, and the third paragraph records a numerical estimate.",
+          "source_statement": "The first sentence of the second Comments paragraph in OEIS entry A397244 conjectures a finite nonzero limit for the specified normalization of its coefficients."
+        },
+        "dependencies": "The target uses Mathlib for integer formal power series, coefficient extraction and convergence in the real topology. The fixed upstream existence and uniqueness declarations support the identification of the source sequence.",
+        "domains": "The generating series is formal over the integers, its indices and powers are natural numbers, and the asymptotic quotient and limit lie in the real numbers.",
+        "evidence": {
+          "audit_sha256": "8fd501569e6986c57d6de4262dc6f07e8ca92ff60afe651f327a13e739402895",
+          "owner_pull_request": 1,
+          "proposal_sha256": "073de9394a8f5ad0c1949b9a54c6afe99dd363e7db3401a7bb8df37a7e0aae02"
+        },
+        "nonvacuity": "The fixed generating equation supplies an actual series satisfying the constraints, and the fixed uniqueness declaration identifies every admissible series. The remaining mathematical obligation is the asserted nonzero real limit.",
+        "preparer": "site-publication-a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
+        "reviewer": "site-review-cy0VWKgjmB2vA7iIdEVFtQ2gZz0bOxeXH02laddqyns",
+        "source_sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc",
+        "target_digest": "c8de1cacf3665e182b55403e556f3d7ee7111dcd386ae8e009b437666e8a6ea0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna (OEIS entry author)"
@@ -34,7 +58,7 @@
         "revision": "a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
         "sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8de1cacf3665e182b55403e556f3d7ee7111dcd386ae8e009b437666e8a6ea0"
     }
   }

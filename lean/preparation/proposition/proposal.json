@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n=0}^{\\infty}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series determined by $a(0)=a(1)=1$",
+      "id": "integer-series-and-initial-coefficients",
+      "lean_fragment": "  ∃ A : PowerSeries ℤ,\n    PowerSeries.coeff 0 A = 1 ∧\n    PowerSeries.coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $n\\in\\mathbb{N}$ with $n>1$, by\n$$\n(2n)[x^n]A(x)^{2n}=(2n-1)[x^n]A(x)^{2n+1}.\n$$\nHere $[x^n]$ denotes coefficient extraction.",
+      "id": "diagonal-coefficient-equation",
+      "lean_fragment": "    (∀ n : ℕ, 1 < n →\n      (2 * (n : ℤ)) * PowerSeries.coeff n (A ^ (2 * n)) =\n        (2 * (n : ℤ) - 1) * PowerSeries.coeff n (A ^ (2 * n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real number $L\\ne 0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{4^n(n!)^2}=L?\n$$",
+      "id": "finite-nonzero-real-limit",
+      "lean_fragment": "    ∃ L : ℝ, L ≠ 0 ∧\n      Filter.Tendsto\n        (fun n : ℕ =>\n          (↑(PowerSeries.coeff n A) : ℝ) / ((4 : ℝ) ^ n * (↑(Nat.factorial n) : ℝ) ^ 2))\n        Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the integer power series by its first two coefficients and its full diagonal coefficient equation, then expresses the conjecture as convergence of a real sequence.",
+      "credit": "Paul D. Hanna is credited as the author of the OEIS entry. The limit conjecture appears in an unsigned comment. Vaclav Kotesovec is credited for the numerical estimate dated October 29, 2026.",
+      "motivation": "The entry asks whether dividing each coefficient by four raised to its index and by the square of the factorial of that index gives a sequence converging to a finite nonzero value.",
+      "statement": "Does there exist a real number $L\\ne 0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{4^n(n!)^2}=L?\n$$",
+      "title": "The normalized coefficient limit for OEIS A397244"
+    },
+    "zh": {
+      "contribution": "形式化用前两个系数及完整的对角系数方程指定整数形式幂级数，再将猜想表述为实数数列收敛。",
+      "credit": "Paul D. Hanna 是整数数列在线百科全书的条目作者。极限猜想见未署名评论。Vaclav Kotesovec 在二零二六年十月二十九日给出了署名数值估计。",
+      "motivation": "原条目考察每项系数除以四的下标次幂和下标阶乘的平方后，所得数列是否收敛到有限且非零的实数。",
+      "statement": "是否存在非零实数 $L$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{4^n(n!)^2}=L?\n$$",
+      "title": "OEIS A397244 的归一化系数极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000824-1A08-NormalizedCoefficientLimitForOeisA397244",
+  "review_scope": {
+    "boundary_cases": "The coefficients at zero and one are imposed directly. The diagonal relation begins at index two. The normalization is defined at every natural index because its denominator is positive.",
+    "correspondence": {
+      "conclusion": "There is a nonzero real number to which the full sequence of normalized coefficients converges as its natural index tends to infinity.",
+      "correspondence": "The frozen proposition requires a series satisfying the defining constraints and a real limit for its normalized coefficient sequence. Existence and uniqueness of the defining series identify any witness with the source sequence.",
+      "definitions": "The first Formula item gives the diagonal relation for the ordinary generating series. Example and the PARI initialization give constant and linear coefficients both equal to one.",
+      "hypotheses": "The series has integer coefficients and satisfies the coefficient equation at every natural index strictly greater than one.",
+      "reviewer": "site-review-cy0VWKgjmB2vA7iIdEVFtQ2gZz0bOxeXH02laddqyns",
+      "scope": "This review covers the limit observation in the first sentence of the second Comments paragraph. The first paragraph independently conjectures a parity characterization, and the third paragraph records a numerical estimate.",
+      "source_statement": "The first sentence of the second Comments paragraph in OEIS entry A397244 conjectures a finite nonzero limit for the specified normalization of its coefficients."
+    },
+    "dependencies": "The target uses Mathlib for integer formal power series, coefficient extraction and convergence in the real topology. The fixed upstream existence and uniqueness declarations support the identification of the source sequence.",
+    "domains": "The generating series is formal over the integers, its indices and powers are natural numbers, and the asymptotic quotient and limit lie in the real numbers.",
+    "nonvacuity": "The fixed generating equation supplies an actual series satisfying the constraints, and the fixed uniqueness declaration identifies every admissible series. The remaining mathematical obligation is the asserted nonzero real limit.",
+    "preparer": "site-publication-a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
+    "reviewer": "site-review-cy0VWKgjmB2vA7iIdEVFtQ2gZz0bOxeXH02laddqyns",
+    "source_sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc",
+    "target_digest": "c8de1cacf3665e182b55403e556f3d7ee7111dcd386ae8e009b437666e8a6ea0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna (OEIS entry author)"
+    ],
+    "locator": "First sentence of the second paragraph under Comments in OEIS entry A397244.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited as the entry author. The limit observation is unsigned. Vaclav Kotesovec supplied the numerical estimate in the following paragraph, dated October 29, 2026.",
+    "revision": "a15c32ac17f6ef7b310a7abace47fc11c36bce3f",
+    "sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc"
+  },
+  "source_digest": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc",
+  "sources": {
+    "README.md": {
+      "sha256": "5d194a4f677ad4aa87b212a777a8f07748c91dda30db4bae240ec94259d3a0bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ A : PowerSeries ℤ,\n    PowerSeries.coeff 0 A = 1 ∧\n    PowerSeries.coeff 1 A = 1 ∧\n    (∀ n : ℕ, 1 < n →\n      (2 * (n : ℤ)) * PowerSeries.coeff n (A ^ (2 * n)) =\n        (2 * (n : ℤ) - 1) * PowerSeries.coeff n (A ^ (2 * n + 1))) ∧\n    ∃ L : ℝ, L ≠ 0 ∧\n      Filter.Tendsto\n        (fun n : ℕ =>\n          (↑(PowerSeries.coeff n A) : ℝ) / ((4 : ℝ) ^ n * (↑(Nat.factorial n) : ℝ) ^ 2))\n        Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "c8de1cacf3665e182b55403e556f3d7ee7111dcd386ae8e009b437666e8a6ea0"
+  },
+  "target_id": "proposition"
+}
